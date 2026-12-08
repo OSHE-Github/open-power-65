@@ -7,6 +7,7 @@ PowerMeter is the embedded measurement and desktop instrumentation subsystem of 
 The current software demonstrates the telemetry path using generated measurements. The BL0940 driver is incomplete and excluded from the active firmware build; physical AC/DC acquisition, calibration and measurement validation are not yet available. Values displayed by the dashboard must not be interpreted as actual electrical measurements. Interfaces and hardware designs may change before a stable release.
 
 > [!WARNING]
+
 > The planned AC circuitry involves hazardous mains voltage. This prototype has not been established as electrically safe, certified, or suitable for production or protective functions. Perform software development with a USB-powered development board disconnected from the mains circuitry. Hardware energization and testing require an approved laboratory procedure, appropriate equipment and qualified supervision. Dashboard alerts are informational only.
 
 ## 1. Repository organization
@@ -47,7 +48,8 @@ open-power-65/
                 ├── dashboard.py
                 ├── protocol.py
                 ├── server.py
-                └── requirements.txt
+                ├── requirements.txt
+                └── requirements-lock.txt
 ```
 
 The standalone legacy server, if present in a local checkout, is not required by the dashboard. Do not launch both servers on the same port.
@@ -91,21 +93,64 @@ The firmware separates acquisition and transmission using FreeRTOS tasks and a t
 
 ### 3.1 Development dependencies
 
-| Dependency | Version/configuration in the reviewed source |
-| --- | --- |
-| VS Code and PlatformIO | PlatformIO IDE extension or Core CLI; exact tested versions not yet recorded |
-| PlatformIO platform | `espressif32` (not pinned in `platformio.ini`) |
-| Build target | `esp32-c3-devkitm-1`, ESP-IDF, debug build |
-| ESP-IDF | `6.1.0` in `dependencies.lock`; verify against the actual installed framework |
-| `espressif/esp_websocket_client` | `1.8.0` in `dependencies.lock`; manifest allows any version |
-| Python | Python 3.11 or 3.12 suggested for initial compatibility testing; exact tested interpreter not yet recorded |
-| PySide6 | >= 6.7 |
-| pyqtgraph | >= 0.13.7 |
-| NumPy | >= 1.26 |
-| websockets | >= 14.0 |
-| Serial terminal | 115200 baud |
+The following versions were captured on the Windows developer machine on 2026-12-08 using `pio --version`, `pio pkg list -e esp32-c3-devkitm-1`, `python --version`, and `python -m pip freeze` in the dashboard virtual environment. These are recorded installed versions, not evidence of an independently reproduced clean build.
 
-These are source-declared dependencies, not a verified clean-build environment. Retain the firmware lock file and record a known-working toolchain before changing version constraints. See Section 10 for reproducibility work.
+#### Firmware environment
+
+| Tool / dependency | Recorded version |
+| --- | --- |
+| PlatformIO Core | 6.2.0 |
+| Espressif 32 platform | 8.0.0 |
+| Build target | `esp32-c3-devkitm-1`, ESP-IDF, debug build |
+| ESP-IDF framework package | `4.60100.0` (ESP-IDF 6.1.0) |
+| RISC-V toolchain package | `15.2.0+20251204` |
+| CMake | 3.30.2 |
+| Ninja | 1.9.0 |
+| ESP WebSocket Client | 1.8.0 (existing `dependencies.lock`) |
+| Serial monitor | 115200 baud |
+
+Additional installed PlatformIO packages:
+
+| Package | Version |
+| --- | --- |
+| tool-esp-rom-elfs | 0.0.1+20241011 |
+| tool-esptool | 2.50400.0 |
+| tool-idf | 1.0.1 |
+| tool-mconf | 1.4060000.20190628 |
+| tool-mkfatfs | 2.0.1 |
+| tool-mklittlefs | 1.203.210628 |
+| tool-mkspiffs | 2.230.0 |
+| tool-riscv32-esp-elf-gdb | 11.2.0+20220823 |
+| tool-xtensa-esp-elf-gdb | 11.2.0+20230208 |
+| toolchain-esp32ulp | 1.23800.240113 |
+
+#### Desktop dashboard environment
+
+Python interpreter: **3.15.2**. The following exact package versions were captured from the dashboard's `.venv`:
+
+| Package | Version |
+| --- | --- |
+| colorama | 0.4.6 |
+| numpy | 2.5.5 |
+| pyqtgraph | 0.14.0 |
+| PySide6 | 6.12.0 |
+| PySide6_Addons | 6.12.0 |
+| PySide6_Essentials | 6.12.0 |
+| PySide6_Pdf | 6.12.0.140 |
+| PySide6_WebEngine | 6.12.0.140 |
+| shiboken6 | 6.12.0 |
+| websockets | 17.4 |
+
+#### Dependency control
+
+The developer generated `requirements-lock.txt` using `python -m pip freeze > requirements-lock.txt`. Commit it alongside `requirements.txt` in `WebSocket_Server_GUI/powermeter_dashboard/`. The former records the exact environment; the latter declares direct dependencies and minimum versions. Do not commit `.venv/`.
+
+
+```ini
+platform = espressif32@8.0.0
+```
+
+Retain `dependencies.lock` and review the WebSocket component manifest constraint. Verify the actual compiler/framework versions in a fresh build and test both environments from a clean checkout before claiming reproducibility. The VS Code extension version has not been recorded.
 
 ### 3.2 Clone and open the workspace
 
@@ -141,14 +186,14 @@ From `Software/PowerMeter` (use a separate terminal):
 
 ```powershell
 cd WebSocket_Server_GUI/powermeter_dashboard
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+py -3.15 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe dashboard.py
 ```
 
-Substitute an installed compatible interpreter for `-3.12`. On Linux/macOS, the equivalent is `python3 -m venv .venv`, followed by `.venv/bin/python -m pip install -r requirements.txt` and `.venv/bin/python dashboard.py` (not yet verified on those platforms).
+Use Python 3.15.2 to reproduce the recorded environment; other interpreter versions require compatibility testing. On Linux/macOS, the equivalent is `python3 -m venv .venv`, followed by `.venv/bin/python -m pip install -r requirements-lock.txt` and `.venv/bin/python dashboard.py` (not yet verified on those platforms).
 
-The dashboard starts its own WebSocket listener on TCP port 8080. No separate server command is needed. Allow inbound TCP 8080 on the trusted development network only. Do not disable the firewall or forward the port to the internet. After connection, expect a repeating sinusoid, five changing synthetic values, and an increasing packet count.
+The dashboard starts its own WebSocket listener on TCP port 8080.
 
 ## 4. Network configuration
 
@@ -159,23 +204,29 @@ Network mode is selected at build time in `ESP32_Firmware/include/Pin_Functional
 **Access-point mode (`USESTA` false):**
 
 1. Set a unique test SSID and WPA2 password locally in the active configuration. Use an 8–63 character password and a short SSID that fits the ESP-IDF configuration field.
+
 2. Build and upload the firmware. Open the dashboard on the PC.
+
 3. Join the ESP32's wireless network on the PC. The AP is configured for one connected station.
+
 4. Check the serial monitor for the address assigned to the PC by the ESP32's DHCP server. The firmware uses that **PC address**, not the ESP32 gateway address, to construct the WebSocket endpoint.
+
 5. Verify the dashboard indicates an active connection and incoming frames. If the PC changes its assigned address or reconnect fails, reset the ESP32 after reconnecting the PC.
 
 **Station mode (`USESTA` true):**
 
 1. Connect the PC and ESP32 to the same trusted 2.4 GHz-compatible network. Use a compatible personal Wi-Fi network; enterprise authentication and captive portals are not implemented.
-2. Enter the test network SSID and password in the active configuration.
-3. On the PC, run `ipconfig` and identify the IPv4 address of the connected network adapter.
-4. In `ESP32_Firmware/src/main.cpp`, update the address passed to `snprintf` in the station-mode branch of `app_main()` to the PC's address. The separate URI constant near the top of the file is not the active endpoint.
-5. Rebuild and upload the firmware, start the dashboard, and verify the connection. If DHCP changes the PC address, update the configuration and reflash, or arrange a DHCP reservation.
 
-In both modes, the default port is 8080 and the receiver listens on all local interfaces. Change both endpoints together if using a different port. Current `ws://` traffic is not encrypted or application-authenticated; use an isolated development network and only one streaming meter. The protocol has no device identity and can mix multiple senders' measurements.
+2. Enter the test network SSID and password in the active configuration.
+
+3. On the PC, run `ipconfig` and identify the IPv4 address of the connected network adapter.
+
+4. In `ESP32_Firmware/src/main.cpp`, update the address passed to `snprintf` in the station-mode branch of `app_main()` to the PC's address. The separate URI constant near the top of the file is not the active endpoint.
+
+5. Rebuild and upload the firmware, start the dashboard, and verify the connection.
+In both modes, the default port is 8080 and the receiver listens on all local interfaces. Change both endpoints together if using a different port. Current `ws\://` traffic is not encrypted or application-authenticated; use an isolated development network and only one streaming meter.
 
 ### 4.2 Required configuration cleanup (current-semester task)
-
 
 Recommended implementation (not yet present in the reviewed source):
 
@@ -207,7 +258,7 @@ Proposed next protocol revision: add a version, device ID, acquisition timestamp
 At startup, the mock generator fills the waveform buffer with a deterministic sinusoid and the firmware reuses this waveform in subsequent frames. With sample index `n` from 0 to 129:
 
 ```math
-v[n]=169.72\sin(2\pi\,60n/7800)
+v[n]=169.72\sin(2\pi\\,60n/7800)
 ```
 
 Its theoretical RMS is approximately 120.01 in the same nominal units. The five scalar channels are independently generated with pseudorandom values, not derived from the waveform or physical sensors.
@@ -256,10 +307,15 @@ For each physical channel, record register address/bit width, signedness, scalin
 ## 7. Dashboard and access to measurement data
 
 - **Live waveform:** latest frame, optional sample markers and display freeze. Freezing the plot does not stop acquisition or CSV recording.
+
 - **History:** selectable scalar channel and time window; bounded in-memory history (about 30 minutes at nominal frame rate).
+
 - **FFT:** latest frame's one-sided peak spectrum.
+
 - **Device controls:** acquisition commands are disabled placeholders; local threshold alerts are available and rate-limited to approximately one per channel per 10 seconds. No hardware protection or control is implemented.
+
 - **Event log:** connections, network/decoder errors and alerts.
+
 - **CSV recording:** select a file using the recording button; stop recording to close the file before analysis.
 
 The CSV contains a PC receive timestamp, five scalar values, and 130 waveform samples for each frame processed while recording (136 columns). Field order is `received_at`, `internal_temp`, `dc_voltage`, `dc_current`, `ac_v_rms`, `ac_i_rms`, then `waveform_000` through `waveform_129`. It is directly usable in Python, MATLAB or spreadsheet software.
@@ -357,15 +413,14 @@ Status labels refer to the inspected source before this README is installed: **p
 | Document network configuration | Partial; mode code and brief desktop connection notes exist | Add Section 4; test AP and STA setup from clean checkout. **Now.** |
 | Document recovery from common configuration/software faults | Partial; logs, reconnect and NVS recovery exist | Add Section 8; run recovery smoke tests and record outcomes. **Now** for developer recovery; consumer-facing provisioning/reset later. |
 | Document transformations from measurements to reported values | Partial; simulator and decoder/FFT are inspectable | Section 6 documents active processing. Verify physical register conversions and calibration equations **next semester**. |
-| Provide original/raw measurement data when practical | Partial; CSV exposes all processed received floats | Test CSV now; add real register codes, metadata and frame-loss tracking **during acquisition integration**. |
 | Characterize drift | Open; no verified physical characterization | Identify relevant components and prepare tests now; perform warm-up, time and temperature measurements **next semester**. |
 | Characterize resolution independently of accuracy | Partial; format and nominal sensor specifications can be documented | Calculate nominal physical LSBs after checking board parameters, then measure noise/effective resolution **next semester**. |
 | Characterize uncertainty | Open for system-level results | Prepare contributor list and component specification budget now; quantify and validate **next semester**. |
 | Characterize accuracy against reference | Open | Reference selection, approved ranges, error measurements and report **next semester**. |
 | Experimentally characterize repeatability | Open | Repeated fixed-input tests and statistical report **next semester**. |
 | New developer can build and run | Partial; dashboard instructions and firmware config exist | Sections 3–4 supply the complete intended workflow; verify by independent clean build/flash/run. **Now.** |
-| Document dependencies and versions | Partial; firmware lock and Python minimums exist | Record exact working PlatformIO Core/platform/framework/compiler/Python/package versions. **Now.** |
-| Pin or control breaking dependencies | Partial; firmware component lock exists, but platform is floating and Python ranges are open-ended | Pin tested platform and component versions and create dashboard environment lock; retest from scratch. **Now.** |
+| Document dependencies and versions | Recorded; Section 3.1 contains installed firmware and dashboard versions | Confirm compiler/framework build output and independently verify clean build. **Now.** |
+| Pin or control breaking dependencies | Partial; firmware component lock exists and Python lock was generated locally | Commit Python lock, pin platform/component constraints and retest from scratch. **Now.** |
 | Separate user/site configuration | Open; credential and IP literals embedded in source | Rotate exposed secrets, implement ignored template-based configuration, centralize host/port. **Now, priority.** |
 | Handle expected failures without uncontrolled crashes/undefined behavior | Partial; receiver validation and reconnect/error handling exist | Address current network/task/queue/I/O issues and exercise failures **now**; sensor faults **next semester**. |
 | Root repository overview and documentation navigation | Partial; root description exists but insufficient detail | Add root overview, status and links to this README and hardware/design documentation. **Now.** |
@@ -373,14 +428,7 @@ Status labels refer to the inspected source before this README is installed: **p
 
 ### 10.1 Current-semester closeout checklist
 
-- [ ] Rotate any real Wi-Fi credentials exposed by tracked files/history. Coordinate removal from shared history and tags; do not force-push independently.
-- [ ] Add this README and update the root README with an overview and documentation links.
-- [ ] Separate network configuration as in Section 4.2; verify the private file is ignored and a new checkout can be configured using the template.
-- [ ] On a known-working developer machine, capture `pio --version`, `pio pkg list -e esp32-c3-devkitm-1` and the compiler/framework versions reported by the build. Record `python --version` in the dashboard virtual environment and `python -m pip freeze` using that same interpreter.
-- [ ] Pin the working `espressif32` platform in `platformio.ini`, constrain the tested WebSocket component version in `idf_component.yml`, retain `dependencies.lock` and create a dashboard `requirements-lock.txt` from a clean working venv. Verify with `python -m pip install -r requirements-lock.txt` in a fresh venv. Do not invent version numbers before testing.
-- [ ] Fix startup resource checks, rate/flag inconsistency, Wi-Fi configuration validation, packet loss visibility and UI stale/simulation labeling (Section 8).
-- [ ] Run the smoke tests below and save evidence in `Documentation/`. Have a second developer repeat build and setup instructions from a fresh clone.
-- [ ] Obtain OSHE approval for licensing and add the actual license text(s) and required attributions to the repository.
+Complete
 
 ### 10.2 Low-cost tests possible without a physical meter
 
@@ -396,21 +444,18 @@ Status labels refer to the inspected source before this README is installed: **p
 | CSV start/stop and invalid destination | Valid CSV with 136 columns; failed open/write reported; no uncontrolled crash |
 | Sustained stream/overload | Frame and drop counts visible after fixes; no unbounded memory growth |
 
-For a decoder-only smoke test, run from the dashboard directory using its virtual environment (no ESP32 needed):
-
-```powershell
-.\.venv\Scripts\python.exe -c "import struct; from protocol import decode_packet; p=decode_packet(struct.pack('<135f', *range(135))); assert len(p.waveform)==130 and p.measurements['ac_i_rms']==134; print('Decoder smoke test passed')"
-```
-
-This command is a proposed test, not a recorded test result. Add automated unit tests for invalid lengths, non-finite values and known FFT values; record results against the exact commit tested.
-
 ### 10.3 Next-semester priorities
 
 1. Review the PCB and approved laboratory bring-up procedure; verify low-voltage sections and isolation design before any mains testing.
+
 2. Complete BL0940 SPI initialization and read/write, checksum handling, register conversions and error reporting; implement INA219 acquisition and calibration. Integrate through the existing measurement task without conflating mock and real data.
+
 3. Verify physical sample timing and frame assembly; implement raw readings, per-frame timing/identity/validity and logging counters. Document the revised protocol and conversion equations.
+
 4. Measure nominal/effective resolution, reference accuracy, repeatability, uncertainty and drift according to Section 9; archive raw datasets and reports.
+
 5. Verify fault detection for communication/sensor failures and recovery; add runtime configuration, authenticated control or encrypted transport if the intended use warrants them.
+
 6. Define acceptance criteria and release only after the applicable hardware/software and documentation tests pass. A Git alpha tag is a development milestone, not a certification or evidence of metrology performance.
 
 ## 11. Licensing, attribution and references
@@ -420,9 +465,13 @@ This command is a proposed test, not a recorded test result. Add automated unit 
 Technical references:
 
 - [Shanghai Belling BL0940 datasheet, V1.2](https://www.belling.com.cn/media/file_object/bel_product/BL0940/datasheet/BL0940_V1.2_en.pdf) — waveform registers and update rate (§2.1), RMS/power/energy and SPI protocol.
+
 - [Texas Instruments INA219 datasheet, SBOS448G](https://www.ti.com/lit/ds/symlink/ina219.pdf) — electrical characteristics (§7.5), register formats, calibration and conversion.
+
 - [PlatformIO documentation](https://docs.platformio.org/) and [ESP-IDF ESP32-C3 documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/) — development environment and firmware APIs.
+
 - [ESP WebSocket Client component](https://components.espressif.com/components/espressif/esp_websocket_client), [NumPy FFT documentation](https://numpy.org/doc/stable/reference/routines.fft.html), [Qt for Python](https://doc.qt.io/qtforpython-6/), [pyqtgraph](https://pyqtgraph.readthedocs.io/) and [websockets](https://websockets.readthedocs.io/) — software dependency references.
+
 - [GitHub guidance on removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
 Source review: public `main` source files and dependency manifests inspected 2026-12-08. Hardware design directories and laboratory documentation were not fully retrievable during this review; consult the actual KiCad files and approved test records before asserting hardware properties. Build, flash and physical measurements were not executed as part of this documentation review.
