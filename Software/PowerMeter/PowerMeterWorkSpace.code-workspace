@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "ESP32_Firmware"
+		},
+		{
+			"path": "WebScoket_Server"
+		},
+		{
+			"path": "WebSocket_Server_GUI"
+		}
+	],
+	"settings": {}
+}
