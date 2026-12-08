@@ -31,3 +31,7 @@ fp-info-cache
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# KiCad local history and backups
+.history/
+*-backups/
