@@ -1,0 +1,33 @@
+
+# KiCad temporary and lock files
+*.lck
+*.tmp
+~*
+
+# Backup files and directories
+*-backups/
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.sch-bak
+
+# Local project settings
+*.kicad_prl
+
+# Autosave files
+_autosave-*
+autosave
+fp-info-cache
+*.kicad_sch-bak
+
+# Autorouter files
+*.dsn
+*.ses
+
+# Simulation files
+*.raw
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

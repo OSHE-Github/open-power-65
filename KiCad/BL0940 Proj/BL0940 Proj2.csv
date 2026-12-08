@@ -1,0 +1,41 @@
+Reference,Qty,Value,DNP,Exclude from BOM,Exclude from Board,Footprint,Datasheet,Description,MPN,DigiKey Part Number
+"C1,C7",2,1uF/400V,,,,footprints:WCAP-ATG5_6.3X11_DXL_,,CAP ALUM 1UF 20% 400V RADIAL TH,8.60E+11,732-8880-3-ND
+C2,1,2.2uF,,,,Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,,CAP CER 2.2UF 16V X5R 0603,CL10A225KO8NNNC,1276-1040-1-ND
+C3,1,470pF,,,,Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,,CAP CER 470PF 50V X7R 0603,CC0603KRX7R9BB471,311-1078-1-ND
+"C4,C5,C6,C11,C12,C13",6,141nF,,,,Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,,0.15 µF ±10% 50V Ceramic Capacitor X7R 0603 (1608 Metric),CGA3E3X7R1H154K080AB,445-6925-6-ND
+C8,1,220nF,,,,Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,,CAP CER 220NF 25V X8L 0603,CL10E224KA84PNC,1276-CL10E224KA84PNCCT-ND
+C9,1,100uF,,,,Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder,,CAP CER 100UF 10V X5R 1206,GRM31CR61A107MEA8L,490-GRM31CR61A107MEA8LCT-ND
+"C10,C19,C20,C21,C28",5,1uF,,,,Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,,CAP CER 1UF 10V X7R 0603,CL10B105KP8NNNC,1276-1946-1-ND
+"C14,C15,C16,C17,C22,C25,C26",7,.1uF,,,,Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,,0.1 µF ±10% 50V Ceramic Capacitor X7R 0603 (1608 Metric),C1608X7R1H104K080AA,445-1314-6-ND
+"C18,C24,C27",3,10uF,,,,Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,,10 µF ±20% 10V Ceramic Capacitor X5R 0603 (1608 Metric),LMK107BBJ106MALT,587-3258-6-ND
+"D2,D5,D6",3,US1M-13-F,,,,Diode_SMD:D_SMA_Handsoldering,http://www.vishay.com/docs/88503/1n4001.pdf,DIODE STANDARD 1000V 1A SMA,US1M-13-F,US1M-FDITR-ND
+J3,1,Conn_01x03,,,,footprints:CONN_SD-75757-010_1X3_F11P20_M,,"Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",,757570131
+J4,1,Conn_01x06,,,,footprints:CONN_SD-75757-010_1X4_F11P20_M,,"Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)",,WM12840-ND
+J5,1,Conn_01x07,,,,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,,"Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)",,
+L2,1,CBC3225T102KRV,,,,footprints:INDC3225X270N,,"1 mH Semi-Shielded Drum Core, Wirewound Inductor 75 mA 16.9Ohm Max 1210 (3225 Metric)",CBC3225T102KRV,587-6403-1-ND
+L3,1,VLS6045EX-681M,,,,footprints:IND_VLS6045EX-681M,,Inductor Power Shielded Wirewound 680uH 20% 100KHz Ferrite 0.32A 3.835Ohm DCR 2424 T/R,VLS6045EX-681M,445-180928-1-ND
+PS1,1,MP150GJ-P,,,,Package_TO_SOT_SMD:TSOT-23-5_HandSoldering,https://mouser.componentsearchengine.com/Datasheets/1/MP150GJ-P.pdf,AC/DC Converters Offline Prmry-Side Reg For Low Pwr Apps,MP150GJ-P,1589-1032-1-ND
+"R1,R2",2,4.99k,,,,Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,,RES 4.99K OHM 1% 1/10W 0603,RC0603FR-074K99L,311-4.99KHRCT-ND
+R3,1,681,,,,Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,,RES 681 OHM 1% 1/10W 0603,RMCF0603FT681R,RMCF0603FT681RCT-ND
+R4,1,10,,,,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,,RES 10 OHM 1% 1/2W 0805,WK73R2ATTD10R0F,541-2829-1-ND
+"R5,R6,R7,R8,R9",5,187k,,,,Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,,"187 kOhms ±1% 0.1W, 1/10W Chip Resistor 0603 (1608 Metric) Automotive AEC-Q200 Thick Film",ERJ-3EKF1873V,P187KHTR-ND
+"R10,R11,R12,R13,R15,R16",6,499,,,,Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,RES 499 OHM 1% 1/8W 0603,"RES 499 OHM 1% 1/8W 0603,Resistor",RK73H1JTTD4990F,2019-RK73H1JTTD4990FDKR-ND
+R14,1,0.033,,,,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,"33 mOhms ±1% 1W Chip Resistor 1206 (3216 Metric) Automotive AEC-Q200, Current Sense Metal Foil",CMK-R033-1.0,4423-CMK-R033-1.0CT-ND
+"R17,R20",2,4.7k,,,,Resistor_SMD:R_0603_1608Metric,,Resistor,RC0603FR-074K7L,311-4.70KHRCT-ND
+"R18,R19",2,10K,,,,Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,,RES SMD 10K OHM 1% 1/10W 0603,CRCW060310K0FKEA,541-10.0KHDKR-ND
+"R21,R24",2,4.7k,,,,Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,,Resistor,RC0603FR-074K7L,311-4.70KHRCT-ND
+R22,1,0.033,,,,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,,"33 mOhms ±1% 1W Chip Resistor 1206 (3216 Metric) Automotive AEC-Q200, Current Sense Metal Foil",CMK-R033-1.0,4423-CMK-R033-1.0CT-ND
+"R23,R25,R26,R27",2,0,,,,Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,,Resistor,RC0603JR-070RL,311-0.0GRCT-ND
+"S1,S2",2,TS21-34-035-BK-160-SMT-TR,,,,footprints:SW_SWT0115-020025SSA_REVA,https://s3.amazonaws.com/snapeda/datasheet/SWT0115-020025SSA_Global_Connector_Technology.pdf,3.5mm x 3.1mm Surface Mount Tactile Switch,SWT0115-020025SSA,2073-SWT0115-020025SSACT-ND
+U1,1,BL0940,,,,footprints:SOP65P640X120-14,,,,
+U2,1,NCP715SQ33T2G,,,,Package_TO_SOT_SMD:SOT-353_SC-70-5,,Linear Voltage Regulator IC Positive Fixed 1 Output 50mA SC-88A (SC-70-5/SOT-353),NCP715SQ33T2G,NCP715SQ33T2GOSCT-ND
+U3,1,ESP32-C3-MINI-1-N4,,,,footprints:XCVR_ESP32-C3-MINI-1-N4,,"Bluetooth, WiFi 802.11b/g/n, Bluetooth v5.0 Transceiver Module 2.412GHz ~ 2.484GHz PCB Trace Surface Mount",ESP32-C3-MINI-1-N4,5407-ESP32-C3-MINI-1-N4CT-ND
+U4,1,TLV75733PDBVR,,,,footprints:TLV_SOT95P280X145-5N,https://s3.amazonaws.com/snapeda/datasheet/TLV75733PDBVR_Texas_Instruments.pdf,"1-A, low-IQ high-accuracy low-dropout (LDO) voltage regulator with enable",TLV75733PDBVR,296-TLV78533PDBVRCT-ND
+U5,1,INA219BxDCN,,,,Package_TO_SOT_SMD:SOT-23-8,http://www.ti.com/lit/ds/symlink/ina219.pdf,"Zero-Drift, HighAccuracy, Bidirectional Current/Power Monitor (0-26V) With I2C Interface, SOT-23-8",INA219BIDCNR,296-46420-1-ND
+U6,1,ISO6742FDWR,,,,footprints:IS06742_SOIC127P1030X265-16N,https://www.ti.com/lit/ds/symlink/iso6741.pdf,"General-purpose, quad-channel, 2/2 digital isolator",ISO6742FDWR,296-ISO6742FDWRCT-ND
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+"To do: Combine R22 and r14, 
+Combine r24 and r20",,,,,,,,,,
