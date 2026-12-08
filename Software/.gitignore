@@ -1,0 +1,41 @@
+# VS Code
+.vscode/
+
+# PlatformIO / ESP-IDF
+.pio/
+build/
+managed_components/
+sdkconfig.old
+
+# Compiled firmware
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.d
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+dist/
+
+# Node.js
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
+
+# Miscellaneous
+.WebSocket_Server
