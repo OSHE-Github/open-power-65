@@ -12,3 +12,26 @@ Texas Instruments*, this project is one of the many within the **[Open Source Ha
 (oshe.io)](https://oshe.io)** at Michigan Technological University.
 
 **Current Project Status: Design Files Generated (Fall 2026)**
+
+## Documentation
+
+| Document | Link |
+|---|---|
+| Design Decisions | link goes here |
+| Ordering PCBs | link goes here (next semester) |
+| PCB Assembly | link goes here (next semester) |
+| **Safety** (MUST READ) | Link goes here (next semester) |
+| Testing Strategy | link goes here (next semester) |
+| Test Results | link goes here (next semester) |
+
+---
+
+## Repository Structure
+
+| Folder | Contents |
+|---|---|
+| [`BOMs/`](BOMs) | bills of materials (in development) |
+| [`Documentation/`](Documentation) | documentation location |
+| [`KiCad/`](KiCad) | KiCad Project Files |
+| [`Media/`](Media) | PCB/Schematic Renders, Photos, Videos, Etc |
+| [`Software/`](Software) | Software & Associated Documentation |
