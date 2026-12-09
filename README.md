@@ -35,3 +35,13 @@ Texas Instruments*, this project is one of the many within the **[Open Source Ha
 | [`KiCad/`](KiCad) | KiCad Project Files |
 | [`Media/`](Media) | PCB/Schematic Renders, Photos, Videos, Etc |
 | [`Software/`](Software) | Software & Associated Documentation |
+
+---
+## Project Sponsors
+
+**Texas Instruments**: Thank you for the engineering & hardware support!
+
+---
+*Developed under the Michigan Technological University Open Source Hardware Enterprise ([oshe.io](https://oshe.io)).*
+
+*ABET Accredition: put link here*
