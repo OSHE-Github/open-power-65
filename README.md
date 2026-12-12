@@ -15,6 +15,12 @@
 
 </div>
 
+<div align="center">
+
+![The OpenPower-65 GaN PCB Design](Media/GaN_65W_PCB_Design_V1.png)
+
+</div>
+
 ## Summary
 
 The **OSHE OpenPower-65** project is a custom built, 65 watt USB-C Power Delivery power supply development
