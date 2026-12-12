@@ -2,13 +2,26 @@
 
 </div>
 
+> [!CAUTION]
+> ### ⚠️ HIGH VOLTAGE HAZARD ⚠️
+>
+> OpenPower-65 contains **mains-connected power electronics operating at potentially lethal AC & DC voltages**.
+>
+> This project is provided for **educational and research purposes only** and is currently **under active development**. The hardware has not been certified or approved to any electrical safety standards and should not be considered safe for unattended, commercial, or consumer use.
+>
+> Only individuals familiar with the hazards of working with line-voltage power electronics should attempt construction, testing, troubleshooting, or modification.
+>
+> **Always follow proper electrical safety procedures and assume exposed conductors may be energized. Build and operate at your own risk.**
+
+> [!Note]
+> **Current Project Status:** *Under Development / Design Files Generated (Fall 2026)*
+
+## Documentation Contents
 | Document | Description |
 |---|---|
-| link goes here | Research Report for GaN 65W Design |
-| link goes here | Research Report for Silicon 60W Design |
-| link goes here | Research Report for USB-C Power Delivery Design |
-| link goes here | Research Report for Power Monitoring Design |
+| [Research/](/research/) | Research Reports |
 | [Software/](/Software/) | Documentation on Software for Power Monitor |
+| Testing | In-Progress |
 
 ## Design Overview
 OpenPower-65 consists of two complete AC-DC converter implementations that share a common USB-C Power Delivery and power monitoring platform. Builders may construct either the GaN or Silicon variant depending on component availability, budget, educational goals, or personal interest. The GaN converter prioritizes modern high-efficiency design techniques and higher power density, while the Silicon converter emphasizes accessibility, proven architecture, and traditional power electronics design methodologies. A common USB-C PD and measurement platform allows direct comparison of both converter technologies under identical operating conditions while simultaneously providing that data to the user.
@@ -97,8 +110,9 @@ Final Design Selection:
   - Low firmware complexity
   - Electrical isolation
   - Wireless communication
- 
-## Additional Notes
+
+---
+
 AI Use Notice: *AI was used in the drafting of this condensed readme document but it's information was solely based on the additionally provided documents in this documentation folder.*
 
 
