@@ -44,8 +44,8 @@ Texas Instruments*, this project is one of the many within the **[Open Source Ha
 
 | Folder | Contents |
 |---|---|
-| [`BOMs/`](BOMs) | bills of materials (in development) |
-| [`Documentation/`](Documentation) | documentation location |
+| [`BOMs/`](BOMs) | Bill of Materials (in development) |
+| [`Documentation/`](Documentation) | Documentation |
 | [`KiCad/`](KiCad) | KiCad Project Files |
 | [`Media/`](Media) | PCB/Schematic Renders, Photos, Videos, Etc |
 | [`Software/`](Software) | Software & Associated Documentation |
@@ -53,7 +53,7 @@ Texas Instruments*, this project is one of the many within the **[Open Source Ha
 ---
 ## Project Sponsors
 
-**Texas Instruments**: Thank you for the engineering & hardware support!
+**Texas Instruments**: This project was made possible with the engineering & hardware support of Texas Instruments
 
 ---
 *Developed under the Michigan Technological University Open Source Hardware Enterprise ([oshe.io](https://oshe.io)).*
