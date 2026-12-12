@@ -101,7 +101,7 @@ Final Design Selection:
   - Electrical isolation
   - Wireless communication
 
-</div>
+---
 
 #### Additional Notes:
 AI Use Notice: *AI was used in the drafting of this condensed readme document but it's information was solely based on the additionally provided documents in this documentation folder.*
