@@ -2,7 +2,7 @@
 
 </div>
 
-### DESIGN STATUS: ***ALPHA / IN-PROGRESS***
+### DESIGN STATUS: *ALPHA / IN-PROGRESS*
 
 | Document | Description |
 |---|---|
@@ -11,7 +11,7 @@
 | Testing | In-Progress |
 
 > [!CAUTION]
-> AC MAINS VOLTAGE IS HAZARDOUS! PROCEED AT YOUR OWN RISK
+> HIGH VOLTAGE AC & DC! PROCEED AT YOUR OWN RISK, USE CAUTION ALWAYS!
 
 ## Design Overview
 OpenPower-65 consists of two complete AC-DC converter implementations that share a common USB-C Power Delivery and power monitoring platform. Builders may construct either the GaN or Silicon variant depending on component availability, budget, educational goals, or personal interest. The GaN converter prioritizes modern high-efficiency design techniques and higher power density, while the Silicon converter emphasizes accessibility, proven architecture, and traditional power electronics design methodologies. A common USB-C PD and measurement platform allows direct comparison of both converter technologies under identical operating conditions while simultaneously providing that data to the user.
@@ -101,7 +101,7 @@ Final Design Selection:
   - Electrical isolation
   - Wireless communication
  
-## Additional Notes
+### Additional Notes
 AI Use Notice: *AI was used in the drafting of this condensed readme document but it's information was solely based on the additionally provided documents in this documentation folder.*
 
 
