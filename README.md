@@ -3,8 +3,7 @@
 </div>
 
 > [!CAUTION]
-> HIGH VOLTAGE HAZARD
-> USE CAUTION: This project contains hazardous high voltage (AC & DC) and has not yet been verified for electrical safety.
+> **HIGH VOLTAGE HAZARD!**  This project is still *IN-DEVELOPMENT* and contains *HAZARDOUS HIGH VOLTAGE (AC & DC)* and has not yet been verified for electrical safety.
 
 </div>
 
