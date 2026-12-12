@@ -6,7 +6,7 @@
 
 | Document | Description |
 |---|---|
-| [Research](/research/) | Research Reports |
+| [Research/](/research/) | Research Reports |
 | [Software/](/Software/) | Documentation on Software for Power Monitor |
 | Testing | In-Progress |
 
