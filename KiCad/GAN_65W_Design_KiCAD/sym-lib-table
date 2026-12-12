@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "OpenPower_GaN_SymbolLibrary") (type "KiCad") (uri "${KIPRJMOD}/OpenPower65_CustomParts/OpenPower_GaN_SymbolLibrary.kicad_sym") (options "") (descr ""))
+)
