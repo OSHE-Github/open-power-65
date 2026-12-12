@@ -24,7 +24,8 @@ efficiency. Inspired by the open concept idea of the iFixIt 65W GaN Charger and 
 Texas Instruments*, this project is one of the many within the **[Open Source Hardware Enterprise 
 (oshe.io)](https://oshe.io)** at Michigan Technological University.
 
-**Current Project Status: Design Files Generated (Fall 2026)**
+> [!Note]
+> **Current Project Status:** Under Development / Design Files Generated (Fall 2026)
 
 ## Documentation
 
