@@ -3,7 +3,7 @@
 </div>
 
 > [!CAUTION]
-> ## ⚠️ HIGH VOLTAGE HAZARD ⚠️
+> ### ⚠️ HIGH VOLTAGE HAZARD ⚠️
 >
 > OpenPower-65 contains **mains-connected power electronics operating at potentially lethal AC & DC voltages**.
 >
