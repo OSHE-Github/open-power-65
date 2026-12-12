@@ -33,6 +33,8 @@ Texas Instruments*, this project is one of the many within the **[Open Source Ha
 > [!Note]
 > **Current Project Status:** *Under Development / Design Files Generated (Fall 2026)*
 
+---
+
 ## Documentation
 
 | Document | Link |
