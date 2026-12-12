@@ -2,6 +2,12 @@
 
 </div>
 
+> [!CAUTION]
+> HIGH VOLTAGE HAZARD
+> USE CAUTION: This project contains hazardous high voltage (AC & DC) and has not yet been verified for electrical safety.
+
+</div>
+
 ## Summary
 
 The **OSHE OpenPower-65** project is a custom built, 65 watt USB-C Power Delivery power supply development
