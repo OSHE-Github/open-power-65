@@ -79,20 +79,18 @@ Testing will be occurring next semester, stay tuned for more!
 
 ---
 ## Project Sponsors
-
 **Texas Instruments**: This project was made possible with the engineering & hardware support of Texas Instruments!
 
 ---
 
 ## License
-
 Every file in this repository is covered by one of the licenses below:
-
-### LICENSE-SOFTWARE (GNU GPL v3)
-All source code, firmware, scripts, and additional software related files anywhere in this repository are licensed under the [GNU General Public License v3.0](LICENSE-SOFTWARE.txt).
 
 ### LICENSE-HARDWARE (CERN-OHL-S v2)
 All hardware design files and documentation anywhere in this repository, including this README, are licensed under the [CERN Open Hardware Licence Version 2 – Strongly Reciprocal](LICENSE-HARDWARE.txt).
+
+### LICENSE-SOFTWARE (GNU GPL v3)
+All source code, firmware, scripts, and additional software related files anywhere in this repository are licensed under the [GNU General Public License v3.0](LICENSE-SOFTWARE.txt).
 
 ### Any Additional Files
 Media, Photos, Videos, and other images, documents, and files not clearly covered fall under CERN-OHL-S v2.
