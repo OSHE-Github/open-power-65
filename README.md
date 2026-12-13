@@ -99,4 +99,5 @@ Media, Photos, Videos, and other images, documents, and files not clearly covere
 *Developed under the Michigan Technological University Open Source Hardware Enterprise ([oshe.io](https://oshe.io)).*
 
 *OSHE Quality Standards: [Standards Checklist](https://docs.google.com/spreadsheets/d/1csbmov5Imvk_13BEx19rVKwj1BgEOQzZxlSaAJ4pj2A/edit?usp=sharing)*
+
 *ABET Accredition: [Checklist](https://docs.google.com/document/d/1KxXBK_V_BIsL4TcsQ3cXqV2waUZBP0PM/edit?usp=sharing&ouid=100511070471001018849&rtpof=true&sd=true)*
