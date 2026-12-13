@@ -20,10 +20,10 @@
 
 | PCB | Document |
 |---|---|
-| GaN PCB | ['OpenPower65_GAN65W' |
-| Silicon PCB | ['coming soon!' |
-| USB PD PCB | ['coming soon!' |
-| Power Monitor PCB | ['PL0940 Proj Final Bom' |
+| GaN PCB | `OpenPower65_GAN65W.xlsx` |
+| Silicon PCB | 'coming soon!' |
+| USB PD PCB | 'coming soon!' |
+| Power Monitor PCB | `PL0940 Proj Final Bom.xlsx` |
 
 ---
 
