@@ -80,9 +80,25 @@ Testing will be occurring next semester, stay tuned for more!
 ---
 ## Project Sponsors
 
-**Texas Instruments**: This project was made possible with the engineering & hardware support of Texas Instruments
+**Texas Instruments**: This project was made possible with the engineering & hardware support of Texas Instruments!
+
+---
+
+## License
+
+Every file in this repository is covered by one of the licenses below.
+
+### LICENSE-SOFTWARE (GNU GPL v3)
+All source code, firmware, scripts, and additional software related files anywhere in this repository are licensed under the [GNU General Public License v3.0](LICENSE-SOFTWARE).
+
+### LICENSE-HARDWARE (CERN-OHL-S v2)
+All hardware design files and documentation anywhere in this repository, including this README, are licensed under the [CERN Open Hardware Licence Version 2 – Strongly Reciprocal](LICENSE-HARDWARE).
+
+### Any Additional Files
+Media, Photos, Videos, and other images, documents, and files not clearly covered fall under CERN-OHL-S v2.
 
 ---
 *Developed under the Michigan Technological University Open Source Hardware Enterprise ([oshe.io](https://oshe.io)).*
 
-*ABET Accredition: put link here*
+*OSHE Quality Standards: [Standards Checklist](https://docs.google.com/spreadsheets/d/1csbmov5Imvk_13BEx19rVKwj1BgEOQzZxlSaAJ4pj2A/edit?usp=sharing)*
+*ABET Accredition: [Checklist](https://docs.google.com/document/d/1KxXBK_V_BIsL4TcsQ3cXqV2waUZBP0PM/edit?usp=sharing&ouid=100511070471001018849&rtpof=true&sd=true)*
