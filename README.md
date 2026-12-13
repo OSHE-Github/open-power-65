@@ -59,6 +59,25 @@ Texas Instruments*, this project is one of the many within the **[Open Source Ha
 | [`Software/`](Software) | Software & Associated Documentation |
 
 ---
+## Bill of Materials (BoM) & Tools Used
+Visit the [`BOMs/`](BOMs) page for the bill of materials spreadsheets for each PCB in this project. The tools required for assembly will also be listed there (coming next semester). Total costs for each PCB will be listed below (coming next semester):
+
+| Part | Cost |
+|---|---|
+| GaN PCB | Coming Soon! |
+| Silicon PCB | Coming Soon! |
+| USB-C PD PCB | Coming Soon! |
+| Power Monitor PCB | Coming Soon! |
+
+---
+## PCB Assembly (PCBA) & Testing Guide
+PCB Assembly (called PCBA) and testing will occur next semester and this section will be updated once completed, stay tuned!
+
+---
+## Electrical Specs & Testing Results Summary
+Testing will be occurring next semester, stay tuned for more!
+
+---
 ## Project Sponsors
 
 **Texas Instruments**: This project was made possible with the engineering & hardware support of Texas Instruments
