@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "OpenPower65_PD_FootprintLibrary") (type "KiCad") (uri "${KIPRJMOD}/Components/OpenPower65_PD_FootprintLibrary.pretty") (options "") (descr ""))
+)
