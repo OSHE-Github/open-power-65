@@ -22,7 +22,7 @@
 |---|---|
 | GaN PCB | `OpenPower65_GAN65W.xlsx` |
 | Silicon PCB | 'coming soon!' |
-| USB PD PCB | 'coming soon!' |
+| USB PD PCB | `OpenPower65PD_FinalBOM.xlsx` |
 | Power Monitor PCB | `PL0940 Proj Final Bom.xlsx` |
 
 ---
