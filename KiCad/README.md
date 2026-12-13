@@ -19,8 +19,10 @@
 ## Documentation Contents
 | Document | Description |
 |---|---|
-| 'GAN_65W_Design_KiCAD' | KiCAD Project Folder - GaN 65W Design |
-| 'BL0940 Proj' | KiCAD Project Folder - Power Monitor & Measurement Design |
+| `GAN_65W_Design_KiCAD` | KiCAD Project Folder - GaN 65W Design |
+| silicon design coming soon | KiCAD Project Folder - Silicon 60W Design |
+| usbc pd design coming soon | KiCAD Project Folder - USB C PD Design |
+| `BL0940 Proj` | KiCAD Project Folder - Power Monitor & Measurement Design |
 
 ## GaN 65W Design
 Pre-Release Design files, design has not yet been verified for safety or functionality
