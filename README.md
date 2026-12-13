@@ -52,7 +52,7 @@ Texas Instruments*, this project is one of the many within the **[Open Source Ha
 
 | Folder | Contents |
 |---|---|
-| [`BOMs/`](BOMs) | Bill of Materials (in development) |
+| [`BoMs/`](BoMs) | Bill of Materials (in development) |
 | [`Documentation/`](Documentation) | Documentation |
 | [`KiCad/`](KiCad) | KiCad Project Files |
 | [`Media/`](Media) | PCB/Schematic Renders, Photos, Videos, Etc |
@@ -60,7 +60,7 @@ Texas Instruments*, this project is one of the many within the **[Open Source Ha
 
 ---
 ## Bill of Materials (BoM) & Tools Used
-Visit the [`BOMs/`](BOMs) page for the bill of materials spreadsheets for each PCB in this project. The tools required for assembly will also be listed there (coming next semester). Total costs for each PCB will be listed below (coming next semester):
+Visit the [`BoMs/`](BoMs) page for the bill of materials spreadsheets for each PCB in this project. The tools required for assembly will also be listed there (coming next semester). Total costs for each PCB will be listed below (coming next semester):
 
 | Part | Cost |
 |---|---|
